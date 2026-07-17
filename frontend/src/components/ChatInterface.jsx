@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { sendChatMessage } from '../services/api';
 
-const ChatInterface = ({ selectedRole }) => {
+const ChatInterface = () => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -17,7 +17,7 @@ const ChatInterface = ({ selectedRole }) => {
 
   const handleSend = async (e) => {
     e.preventDefault();
-    if (!input.trim() || !selectedRole) return;
+    if (!input.trim()) return;
 
     const userQuery = input;
     setInput('');
@@ -25,7 +25,7 @@ const ChatInterface = ({ selectedRole }) => {
     setLoading(true);
 
     try {
-      const response = await sendChatMessage(userQuery, selectedRole);
+      const response = await sendChatMessage(userQuery);
       setMessages(prev => [...prev, { 
         type: 'assistant', 
         text: response.answer, 
@@ -115,15 +115,15 @@ const ChatInterface = ({ selectedRole }) => {
         <div className="relative flex gap-2">
           <input
             type="text"
-            placeholder={selectedRole ? "Ask a question..." : "Select a role to start chatting"}
+            placeholder="Ask a question..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            disabled={!selectedRole || loading}
+            disabled={loading}
             className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           />
           <button
             type="submit"
-            disabled={!input.trim() || !selectedRole || loading}
+            disabled={!input.trim() || loading}
             className="px-6 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 text-white rounded-xl font-semibold transition-all shadow-lg shadow-blue-600/20"
           >
             Send

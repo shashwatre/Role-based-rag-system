@@ -1,11 +1,13 @@
 """
-Documents router — handles file uploads and processing.
+Documents router — handles file uploads and processing securely.
 """
-from fastapi import APIRouter, UploadFile, File, HTTPException, Form
+from fastapi import APIRouter, UploadFile, File, HTTPException, Form, Depends
 
 from documents.schemas import UploadResponse
 from documents.service import save_file, extract_text, chunk_text
 from retrieval.service import add_chunks
+from auth.dependencies import get_current_user
+from auth.models import User
 
 router = APIRouter(prefix="/api", tags=["documents"])
 
@@ -16,17 +18,19 @@ ALLOWED_EXTENSIONS = {".pdf", ".txt"}
 @router.post("/upload", response_model=UploadResponse)
 async def upload_document(
     file: UploadFile = File(...),
-    allowed_roles: str = Form(None)  # Comma-separated roles e.g. "backend_dev,manager"
+    allowed_roles: str = Form(None),  # Comma-separated roles e.g. "backend_dev,manager"
+    current_user: User = Depends(get_current_user)
 ):
     """
-    Upload a PDF or TXT file for processing.
+    Upload a PDF or TXT file for processing. Securely protected using JWT.
 
     Steps:
       1. Validate file extension
       2. Save file to local storage
       3. Extract text content
       4. Chunk text into ~512-token segments
-      5. Return chunk count (embeddings will be added in a later step)
+      5. Embed chunks and add to FAISS index with role restrictions
+      6. Return chunk count
     """
     # ── 1. Validate extension ─────────────────────────────────
     filename = file.filename or "unnamed"
