@@ -4,6 +4,12 @@ AI Internal Knowledge Assistant — FastAPI Application
 Entry point for the backend.  Mounts all module routers and
 configures CORS so the React frontend can talk to this server.
 """
+import os
+from dotenv import load_dotenv
+
+# Load .env configurations before importing other modules
+load_dotenv()
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 

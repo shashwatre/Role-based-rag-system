@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { uploadDocument } from '../services/api';
 
-const UploadPanel = ({ selectedRole }) => {
+const UploadPanel = () => {
   const [file, setFile] = useState(null);
   const [allowedRoles, setAllowedRoles] = useState('');
   const [uploading, setUploading] = useState(false);

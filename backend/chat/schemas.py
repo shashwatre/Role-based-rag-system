@@ -1,13 +1,14 @@
 """
 Pydantic schemas for the chat module.
 """
+from typing import Optional
 from pydantic import BaseModel
 
 
 class ChatRequest(BaseModel):
     """Incoming chat request from the frontend."""
     query: str
-    role: str
+    role: Optional[str] = None
 
 
 class Source(BaseModel):
