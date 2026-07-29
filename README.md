@@ -166,7 +166,7 @@ QA	Access QA documentation
 
 Installation
 Backend
-git clone https://github.com/yourusername/thecompanion.git
+git clone https://github.com/yourusername/Role-Based-RAG-System.git
 
 cd backend
 
